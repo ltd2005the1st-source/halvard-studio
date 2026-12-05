@@ -592,3 +592,72 @@ figcaption { margin-top: 12px; color: var(--fg-3); font-size: 14px; }
 
 /* JS-off safety: never leave content hidden */
 html:not(.js) [data-reveal], html:not(.js) [data-fade] { opacity: 1 !important; transform: none !important; }
+
+/* ============ Phones: reorganised for quick viewing ============ */
+.team-more { display: none; }
+@media (max-width: 767px) {
+  .section { padding-block: 72px; }
+  .cta-in { padding-block: 88px; }
+  .process { padding-bottom: 72px; }
+  .btn { min-height: 52px; padding: 0 24px; }
+  .btn.big { min-height: 60px; padding: 0 28px; font-size: 17px; }
+  .body-l { font-size: 17px; line-height: 1.6; }
+  .mono { font-size: 11px; }
+
+  /* Hero: svh so the browser bar doesn't crop the copy; thumb-sized toggle */
+  .hero { height: 100svh; min-height: 520px; }
+  .hero-sub { font-size: 16px; }
+  .hero-row { gap: 16px; margin-top: 16px; }
+
+  /* Three recent buildings: a plain list, image above text, no pinned stack */
+  .stack { padding-top: 72px; }
+  .stack-h { margin-bottom: 32px; }
+  .stack-card { position: relative; height: auto; overflow: visible; margin-bottom: 48px; }
+  .stack-inner { display: grid; gap: 20px; height: auto; background: none; padding-inline: max(var(--m), 16px); }
+  .stack-inner::after { content: none; }
+  .stack-media { position: relative; inset: auto; }
+  .stack-media .ph { position: relative; aspect-ratio: 4 / 3; }
+  .stack-text { position: static; width: auto; padding: 0; background: none; color: var(--fg); gap: 10px; }
+  .stack-text .mono { color: var(--fg-3); }
+  .stack-text .lede { color: var(--fg-2); font-size: 16px; }
+  .stack-text .d-l { font-size: clamp(30px, 9vw, 40px); }
+
+  /* What we design: swipe strip instead of five tall panels */
+  .types-row { flex-direction: row; height: auto; gap: 12px; margin-top: 32px; margin-inline: calc(max(var(--m), 16px) * -1); padding-inline: max(var(--m), 16px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--m), 16px); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .types-row::-webkit-scrollbar { display: none; }
+  .type, .type.is-open { flex: 0 0 78vw; height: 360px; scroll-snap-align: start; }
+  .type .ph-label { display: none; }
+
+  /* Principles: tighter, no staircase offsets */
+  .principles { gap: 40px; }
+  .pr-cols { row-gap: 48px; }
+  .pr .ph { width: 100%; }
+  .pr-num { width: 72px; }
+
+  /* Photo wall: a swipe strip, native scrolling */
+  .wall-head { margin-bottom: 32px; }
+  .wall-view { height: auto; touch-action: auto; overflow-x: auto; scroll-snap-type: x mandatory; border-block: 0; padding: 0 16px 48px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .wall-view::-webkit-scrollbar { display: none; }
+  .wall-board { position: static; width: max-content; height: auto; display: flex; gap: 12px; align-items: flex-start; }
+  .wall-tile { position: static; left: auto !important; top: auto !important; width: 62vw !important; flex: none; scroll-snap-align: start; }
+  .wall-tile:nth-child(even) { margin-top: 36px; }
+
+  /* Studio: team list starts short */
+  .team-grid.is-short li:nth-child(n + 7) { display: none; }
+  .team-more { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 24px; padding: 0 24px; border: 1px solid var(--fg); border-radius: 999px; font-weight: 500; }
+  .person { padding: 18px 0; }
+  .jt-row { padding-block: 22px; }
+}
+@media (hover: none) {
+  .btn::before { display: none; }
+  .btn:hover { color: inherit; border-color: var(--fg); }
+  .btn-light:hover { color: #F3F1EA; border-color: rgb(243 241 234 / 0.9); }
+  .hcard:hover .hcard-media .ph-in, .type:hover .ph-in { scale: 1; transform: none; }
+  .person::before { display: none; }
+  .ix-row:hover, .person:hover { transform: none; padding-left: 0; }
+}
+@media (pointer: coarse) {
+  .link-u, .foot-col a, .to-top { min-height: 44px; }
+  .foot-col p:not(.mono) { line-height: 2.2; }
+}
+@media (max-width: 767px) { .tl-static .tl-stage { gap: 44px; } .tl-static .tl-item .ph { aspect-ratio: 4 / 3; } }

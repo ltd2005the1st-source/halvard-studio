@@ -65,6 +65,7 @@ function render() {
         <span class="person-arrow" aria-hidden="true">${icon.arrowRight}</span>
       </button></li>`).join('')}
     </ul>
+    <button class="team-more" id="team-more" type="button" aria-expanded="false" aria-controls="team-grid">Show all ${team.length} people</button>
   </section>
 
   <section class="awards section wrap" aria-labelledby="aw-h">
@@ -155,6 +156,16 @@ function teamPanel(root: HTMLElement) {
     if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
   };
   document.addEventListener('keydown', key);
+  const more = $('#team-more', root), grid = $('#team-grid', root);
+  if (more && grid) {
+    grid.classList.add('is-short');
+    more.addEventListener('click', () => {
+      const on = grid.classList.toggle('is-short');
+      more.setAttribute('aria-expanded', String(!on));
+      more.textContent = on ? `Show all ${team.length} people` : 'Show fewer';
+      ScrollTrigger.refresh();
+    });
+  }
   if (!prefersReduced()) gsap.from($$('#team-grid > li', root), { y: 60, opacity: 0, duration: 1, stagger: 0.06, ease: ease.settle, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#team-grid', start: 'top 80%' } });
   return () => document.removeEventListener('keydown', key);
 }
